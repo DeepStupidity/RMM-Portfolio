@@ -6,7 +6,7 @@
 
 const CONTACT_EMAIL = 'ramanmirkhan123@gmail.com';
 
-// Curated works across Footwear, Skincare, and Fragrance
+// Curated works across Footwear, Jewelry, Skincare, and Fragrance
 // span: 'full' (6 cols), 'half' (3 cols), 'third' (2 cols)
 const CURATED_WORKS = [
   {
@@ -20,6 +20,28 @@ const CURATED_WORKS = [
     ratio: '16x9',
     span: 'full',
     inHero: true
+  },
+  {
+    id: 'hearts-on-fire',
+    file: 'hearts_on_fire_campaign.webp',
+    title: 'Hearts On Fire — Light, Perfected.',
+    category: 'Fine Diamond Jewelry Campaign',
+    group: 'jewelry',
+    width: 1920,
+    height: 1080,
+    ratio: '16x9',
+    span: 'full'
+  },
+  {
+    id: 'maison-orea-knot',
+    file: 'maison_orea_knot_campaign.webp',
+    title: 'Maison Oréa — The Knot',
+    category: 'Haute Joaillerie Editorial Poster',
+    group: 'jewelry',
+    width: 1920,
+    height: 1080,
+    ratio: '16x9',
+    span: 'full'
   },
   {
     id: 'piggu-campaign',
