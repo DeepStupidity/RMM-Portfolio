@@ -36,7 +36,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=7">
 </head>
 <body>
   <!-- Minimal Sticky Navigation -->
@@ -110,6 +110,111 @@
           <span class="work-caption__cat">Footwear Campaign &amp; Art Direction</span>
         </figcaption>
       </figure>
+    </section>
+
+    <!-- Featured Campaign: ORIS Artelier (Poster + On-Wrist Model Series) -->
+    <section id="oris-campaign" class="section section--border container">
+      <div class="section-head fade-in">
+        <div>
+          <p class="eyebrow">Featured Campaign · Horology</p>
+          <h2 class="section-title">ORIS Artelier</h2>
+        </div>
+        <p class="section-note">
+          Small Second, Pointer Day — Calibre 745 campaign key visual paired with on-wrist editorial photography.
+        </p>
+      </div>
+
+      <div class="campaign-stack">
+        <figure class="work-item campaign-poster fade-in">
+          <button
+            type="button"
+            class="work-trigger"
+            data-lightbox-id="oris-poster"
+            aria-label="Inspect ORIS Artelier Calibre 745 campaign poster full screen"
+          >
+            <img
+              src="./assets/renders/oris_artelier_poster.webp"
+              alt="ORIS Artelier Small Second Pointer Day Swiss automatic watch campaign poster on autumn leaves"
+              width="1920"
+              height="1080"
+              loading="lazy"
+              decoding="async"
+            >
+          </button>
+          <figcaption class="work-caption">
+            <span class="work-caption__title">ORIS Artelier — Calibre 745</span>
+            <span class="work-caption__cat">Key Visual &amp; Autumn Set Direction</span>
+          </figcaption>
+        </figure>
+
+        <div class="campaign-models fade-in" data-delay="1">
+          <figure class="work-item campaign-model">
+            <button
+              type="button"
+              class="work-trigger"
+              data-lightbox-id="oris-model-1"
+              aria-label="Inspect ORIS Artelier tailored white on-wrist look full screen"
+            >
+              <img
+                src="./assets/renders/oris_model_01.webp"
+                alt="ORIS Artelier watch worn on wrist with crisp white tailored shirt"
+                width="1400"
+                height="1751"
+                loading="lazy"
+                decoding="async"
+              >
+            </button>
+            <figcaption class="work-caption">
+              <span class="work-caption__title">On-Wrist · Tailored White</span>
+              <span class="work-caption__cat">Lifestyle Editorial</span>
+            </figcaption>
+          </figure>
+
+          <figure class="work-item campaign-model">
+            <button
+              type="button"
+              class="work-trigger"
+              data-lightbox-id="oris-model-2"
+              aria-label="Inspect ORIS Artelier charcoal studio on-wrist look full screen"
+            >
+              <img
+                src="./assets/renders/oris_model_02.webp"
+                alt="ORIS Artelier watch worn on wrist in charcoal knit studio portrait"
+                width="1400"
+                height="1709"
+                loading="lazy"
+                decoding="async"
+              >
+            </button>
+            <figcaption class="work-caption">
+              <span class="work-caption__title">On-Wrist · Charcoal Studio</span>
+              <span class="work-caption__cat">Studio Lookbook</span>
+            </figcaption>
+          </figure>
+
+          <figure class="work-item campaign-model">
+            <button
+              type="button"
+              class="work-trigger"
+              data-lightbox-id="oris-model-3"
+              aria-label="Inspect ORIS Artelier casual editorial on-wrist look full screen"
+            >
+              <img
+                src="./assets/renders/oris_model_03.webp"
+                alt="ORIS Artelier watch worn on wrist with grey fleece hoodie and denim"
+                width="1400"
+                height="1400"
+                loading="lazy"
+                decoding="async"
+              >
+            </button>
+            <figcaption class="work-caption">
+              <span class="work-caption__title">On-Wrist · Casual Editorial</span>
+              <span class="work-caption__cat">Contemporary Styling</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
     </section>
 
     <!-- Selected Work -->
@@ -192,57 +297,8 @@
             </div>
           </article>
 
-          <!-- Pair 2: PIGGU Fluted Architectural Set -->
-          <article class="compare-item fade-in">
-            <div class="compare-frame compare-frame--16x9" data-compare style="--pos: 50%;">
-              <img
-                class="compare-img compare-img--after"
-                src="./assets/renders/piggu_fluted.webp"
-                alt="PIGGU skincare jar styled with fluted glass and terracotta sphere"
-                width="1920"
-                height="1080"
-                loading="lazy"
-                decoding="async"
-                draggable="false"
-              >
-              <div class="compare-before">
-                <img
-                  class="compare-img compare-img--before"
-                  src="./assets/renders/piggu_before_3d.webp"
-                  alt="PIGGU raw 3D Blender jar model"
-                  width="1920"
-                  height="1080"
-                  loading="lazy"
-                  decoding="async"
-                  draggable="false"
-                >
-              </div>
-              <button type="button" class="compare-pill compare-pill--left" data-snap="95" aria-label="Show Before view">
-                Before · Raw 3D
-              </button>
-              <button type="button" class="compare-pill compare-pill--right" data-snap="5" aria-label="Show After view">
-                After · Fluted Glass Set
-              </button>
-              <div class="compare-line" aria-hidden="true">
-                <span class="compare-handle">↔</span>
-              </div>
-              <input
-                type="range"
-                class="compare-input"
-                min="2"
-                max="98"
-                value="50"
-                aria-label="Compare PIGGU raw 3D jar before and fluted glass studio set after"
-              >
-            </div>
-            <div class="compare-meta">
-              <h3>PIGGU — Architectural Set Study</h3>
-              <p>Same base 3D product angle adapted into a ribbed glass, white plinth, and warm terracotta composition.</p>
-            </div>
-          </article>
-
-          <!-- Pair 3: FLIGHT NB3 Poster Composition -->
-          <article class="compare-item fade-in" data-delay="1">
+          <!-- Pair 2 (Full-Width): FLIGHT NB3 Poster Composition -->
+          <article class="compare-item compare-item--wide fade-in">
             <div class="compare-frame compare-frame--16x9" data-compare style="--pos: 50%;">
               <img
                 class="compare-img compare-img--after"
@@ -526,6 +582,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=6"></script>
+  <script type="module" src="./app.js?v=7"></script>
 </body>
 </html>

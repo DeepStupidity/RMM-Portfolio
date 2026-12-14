@@ -274,6 +274,34 @@ html.js-ready .fade-in[data-delay='1'] {
 }
 
 /* ==========================================================================
+   Featured Campaign (ORIS Artelier Poster + 3-Up On-Wrist Model Series)
+   ========================================================================== */
+.campaign-stack {
+  display: grid;
+  gap: clamp(28px, 3.6vw, 44px);
+}
+
+.campaign-poster .work-trigger {
+  aspect-ratio: 16 / 9;
+}
+
+.campaign-models {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(24px, 3vw, 36px) clamp(18px, 2.2vw, 28px);
+}
+
+@media (min-width: 740px) {
+  .campaign-models {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.campaign-model .work-trigger {
+  aspect-ratio: 4 / 5;
+}
+
+/* ==========================================================================
    Sections, Category Filters & Curated Work Grid
    ========================================================================== */
 .section {

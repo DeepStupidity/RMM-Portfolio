@@ -6,7 +6,7 @@
 
 const CONTACT_EMAIL = 'ramanmirkhan123@gmail.com';
 
-// Curated works across Footwear, Jewelry, Skincare, and Fragrance
+// Curated works across Footwear, Horology, Jewelry, Skincare, and Fragrance
 // span: 'full' (6 cols), 'half' (3 cols), 'third' (2 cols)
 const CURATED_WORKS = [
   {
@@ -20,6 +20,54 @@ const CURATED_WORKS = [
     ratio: '16x9',
     span: 'full',
     inHero: true
+  },
+  {
+    id: 'oris-poster',
+    file: 'oris_artelier_poster.webp',
+    title: 'ORIS Artelier — Calibre 745',
+    category: 'Key Visual & Autumn Set Direction',
+    group: 'horology',
+    width: 1920,
+    height: 1080,
+    ratio: '16x9',
+    span: 'full',
+    inFeatured: true
+  },
+  {
+    id: 'oris-model-1',
+    file: 'oris_model_01.webp',
+    title: 'ORIS Artelier — Tailored White',
+    category: 'On-Wrist Lifestyle Editorial',
+    group: 'horology',
+    width: 1400,
+    height: 1751,
+    ratio: '3x4',
+    span: 'third',
+    inFeatured: true
+  },
+  {
+    id: 'oris-model-2',
+    file: 'oris_model_02.webp',
+    title: 'ORIS Artelier — Charcoal Studio',
+    category: 'On-Wrist Studio Lookbook',
+    group: 'horology',
+    width: 1400,
+    height: 1709,
+    ratio: '3x4',
+    span: 'third',
+    inFeatured: true
+  },
+  {
+    id: 'oris-model-3',
+    file: 'oris_model_03.webp',
+    title: 'ORIS Artelier — Casual Editorial',
+    category: 'On-Wrist Contemporary Styling',
+    group: 'horology',
+    width: 1400,
+    height: 1400,
+    ratio: '3x4',
+    span: 'third',
+    inFeatured: true
   },
   {
     id: 'hearts-on-fire',
@@ -53,28 +101,6 @@ const CURATED_WORKS = [
     height: 1080,
     ratio: '16x9',
     span: 'full'
-  },
-  {
-    id: 'piggu-fluted',
-    file: 'piggu_fluted.webp',
-    title: 'PIGGU — Fluted Glass & Terracotta',
-    category: 'Architectural Product Lighting',
-    group: 'skincare',
-    width: 1920,
-    height: 1080,
-    ratio: '16x9',
-    span: 'half'
-  },
-  {
-    id: 'piggu-marble',
-    file: 'piggu_marble.webp',
-    title: 'PIGGU — Marble & Water Study',
-    category: 'Refraction & Surface Staging',
-    group: 'skincare',
-    width: 1920,
-    height: 1080,
-    ratio: '16x9',
-    span: 'half'
   },
   {
     id: 'aura-campaign',
@@ -130,7 +156,7 @@ function renderWorkGrid(activeFilter = 'all') {
   if (!grid) return;
 
   const items = CURATED_WORKS.filter((item) => {
-    if (activeFilter === 'all') return !item.inHero;
+    if (activeFilter === 'all') return !item.inHero && !item.inFeatured;
     return item.group === activeFilter;
   });
 
