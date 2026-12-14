@@ -1,12 +1,12 @@
 /**
- * Raman M. Mohammed — Minimalist Modern Portfolio
- * Fast WebP Gallery, Category Filters, Interactive Before/After Sliders,
- * Smart Motion Playback, Fullscreen Lightbox (Zoom + Swipe + Preload) & Contact
+ * Raman M. Mohammed — Commercial 3D & Brand Visual Direction (Studio V2)
+ * View-Transition Category Filters, Interactive Before/After Sliders,
+ * Native <dialog closedby="any"> Lightbox, Smart Motion Playback & Contact
  */
 
 const CONTACT_EMAIL = 'ramanmirkhan123@gmail.com';
 
-// Curated works across Footwear, Horology, Jewelry, Skincare, and Fragrance
+// Curated archive in visual reading order (Hero -> ORIS Featured -> Selected Work)
 // span: 'full' (6 cols), 'half' (3 cols), 'third' (2 cols)
 const CURATED_WORKS = [
   {
@@ -78,7 +78,7 @@ const CURATED_WORKS = [
     width: 1920,
     height: 1080,
     ratio: '16x9',
-    span: 'full'
+    span: 'half'
   },
   {
     id: 'maison-orea-knot',
@@ -89,7 +89,7 @@ const CURATED_WORKS = [
     width: 1920,
     height: 1080,
     ratio: '16x9',
-    span: 'full'
+    span: 'half'
   },
   {
     id: 'piggu-campaign',
@@ -149,7 +149,7 @@ const CURATED_WORKS = [
 ];
 
 /* ==========================================================================
-   1. Populate Curated Selected Work Grid + Category Filtering
+   1. Populate Selected Work Grid + View-Transition Category Filtering
    ========================================================================== */
 function renderWorkGrid(activeFilter = 'all') {
   const grid = document.getElementById('work-grid');
@@ -167,6 +167,7 @@ function renderWorkGrid(activeFilter = 'all') {
     const spanClass = `work-item--${item.span}`;
     const ratioClass = `work-item--${item.ratio}`;
     figure.className = `work-item ${spanClass} ${ratioClass}`;
+    figure.style.viewTransitionName = `work-${item.id}`;
 
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -179,10 +180,15 @@ function renderWorkGrid(activeFilter = 'all') {
     img.alt = `${item.title} — ${item.category}`;
     img.width = item.width;
     img.height = item.height;
-    img.loading = idx === 0 ? 'eager' : 'lazy';
+    img.loading = idx <= 1 ? 'eager' : 'lazy';
     img.decoding = 'async';
 
-    btn.appendChild(img);
+    const badge = document.createElement('span');
+    badge.className = 'inspect-badge';
+    badge.setAttribute('aria-hidden', 'true');
+    badge.textContent = 'Inspect ↗';
+
+    btn.append(img, badge);
 
     const caption = document.createElement('figcaption');
     caption.className = 'work-caption';
@@ -205,12 +211,22 @@ function initCategoryFilters() {
   for (const btn of buttons) {
     btn.addEventListener('click', () => {
       const filter = btn.getAttribute('data-filter') || 'all';
-      for (const other of buttons) {
-        const active = other === btn;
-        other.classList.toggle('is-active', active);
-        other.setAttribute('aria-selected', active ? 'true' : 'false');
+      if (btn.classList.contains('is-active')) return;
+
+      const applyUpdate = () => {
+        for (const other of buttons) {
+          const active = other === btn;
+          other.classList.toggle('is-active', active);
+          other.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+        renderWorkGrid(filter);
+      };
+
+      if (typeof document.startViewTransition === 'function') {
+        document.startViewTransition(applyUpdate);
+      } else {
+        applyUpdate();
       }
-      renderWorkGrid(filter);
     });
   }
 }
@@ -246,13 +262,9 @@ function initCompareSliders() {
       frame.classList.add('is-active');
     });
     window.addEventListener('pointerup', () => frame.classList.remove('is-active'));
-
-    // Double-click resets slider smoothly to 50/50
     input.addEventListener('dblclick', () => setPos(50, true));
 
-    // Clicking Before / After pills smoothly reveals full before or full after
-    const snapButtons = frame.querySelectorAll('[data-snap]');
-    for (const pill of snapButtons) {
+    for (const pill of frame.querySelectorAll('[data-snap]')) {
       pill.addEventListener('click', (e) => {
         e.stopPropagation();
         const target = Number(pill.getAttribute('data-snap'));
@@ -265,10 +277,10 @@ function initCompareSliders() {
 }
 
 /* ==========================================================================
-   3. Clean Minimal Fullscreen Lightbox (Counter, Zoom, Swipe & Preload)
+   3. Native Modal <dialog> Lightbox (Top Layer, Light Dismiss, Zoom & Swipe)
    ========================================================================== */
 function initLightbox() {
-  const lightbox = document.getElementById('lightbox');
+  const dialog = document.getElementById('lightbox');
   const stage = document.getElementById('lightbox-stage');
   const imgEl = document.getElementById('lightbox-img');
   const counterEl = document.getElementById('lightbox-counter');
@@ -279,10 +291,9 @@ function initLightbox() {
   const nextBtn = document.getElementById('lb-next');
   const closeBtn = document.getElementById('lb-close');
 
-  if (!lightbox || !imgEl || !stage) return;
+  if (!(dialog instanceof HTMLDialogElement) || !imgEl || !stage) return;
 
   let currentIndex = 0;
-  let previousFocus = null;
   let touchStartX = 0;
 
   const setZoom = (zoomed) => {
@@ -320,31 +331,40 @@ function initLightbox() {
 
   const openById = (id) => {
     const found = CURATED_WORKS.findIndex((item) => item.id === id);
-    previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     showSlide(found >= 0 ? found : 0);
-    lightbox.hidden = false;
-    document.body.classList.add('no-scroll');
-    closeBtn?.focus();
-  };
-
-  const close = () => {
-    if (lightbox.hidden) return;
-    setZoom(false);
-    lightbox.hidden = true;
-    document.body.classList.remove('no-scroll');
-    previousFocus?.focus?.();
+    if (!dialog.open) dialog.showModal();
   };
 
   document.addEventListener('click', (e) => {
     const trigger = e.target instanceof Element ? e.target.closest('[data-lightbox-id]') : null;
     if (trigger) {
       openById(trigger.getAttribute('data-lightbox-id') || '');
-      return;
     }
+  });
 
-    if (!lightbox.hidden && e.target instanceof Element && e.target.hasAttribute('data-close-lightbox')) {
-      close();
-    }
+  // Clicking empty dark stage around the image closes cleanly
+  stage.addEventListener('click', (e) => {
+    if (e.target === stage && dialog.open) dialog.close();
+  });
+
+  // Safari fallback for <dialog closedby="any"> backdrop clicks
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    const outside = (e) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener('pointerdown', (e) => {
+      pressedOutside = outside(e);
+    });
+    dialog.addEventListener('pointerup', (e) => {
+      if (pressedOutside && outside(e) && dialog.open) dialog.close();
+    });
+  }
+
+  dialog.addEventListener('close', () => {
+    setZoom(false);
+    dialog.returnValue = '';
   });
 
   imgEl.addEventListener('click', (e) => {
@@ -355,9 +375,8 @@ function initLightbox() {
   zoomBtn?.addEventListener('click', () => setZoom(!stage.classList.contains('is-zoomed')));
   prevBtn?.addEventListener('click', () => showSlide(currentIndex - 1));
   nextBtn?.addEventListener('click', () => showSlide(currentIndex + 1));
-  closeBtn?.addEventListener('click', close);
+  closeBtn?.addEventListener('click', () => dialog.close());
 
-  // Mobile touch swipe left/right inside lightbox (when not zoomed)
   stage.addEventListener(
     'touchstart',
     (e) => {
@@ -380,12 +399,10 @@ function initLightbox() {
     { passive: true }
   );
 
-  document.addEventListener('keydown', (e) => {
-    if (lightbox.hidden) return;
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      close();
-    } else if (e.key === 'ArrowLeft') {
+  // Native <dialog> handles Escape automatically; wire Left/Right arrows only
+  dialog.addEventListener('keydown', (e) => {
+    if (!dialog.open) return;
+    if (e.key === 'ArrowLeft') {
       e.preventDefault();
       showSlide(currentIndex - 1);
     } else if (e.key === 'ArrowRight') {
@@ -465,8 +482,39 @@ function initSmartVideos() {
 }
 
 /* ==========================================================================
-   5. Mobile Navigation, Subtle Scroll Reveals & One-Click Email Copy
+   5. Scroll Progress Fallback, Mobile Navigation, Reveals & Email Copy
    ========================================================================== */
+function initScrollProgressFallback() {
+  const bar = document.getElementById('scroll-progress');
+  if (!bar) return;
+  const reduced =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || (typeof CSS !== 'undefined' && CSS.supports?.('animation-timeline', 'scroll()'))) {
+    return;
+  }
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+    bar.style.transform = `scaleX(${ratio})`;
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    },
+    { passive: true }
+  );
+  update();
+}
+
 function initMobileMenu() {
   const btn = document.getElementById('menu-btn');
   const menu = document.getElementById('mobile-menu');
@@ -560,6 +608,7 @@ initCategoryFilters();
 initCompareSliders();
 initLightbox();
 initSmartVideos();
+initScrollProgressFallback();
 initMobileMenu();
 initScrollReveals();
 initCopyEmail();

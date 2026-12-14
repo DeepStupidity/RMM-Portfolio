@@ -3,53 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Raman M. Mohammed — 3D Product &amp; Commercial Design</title>
+  <title>Raman M. Mohammed — Commercial 3D &amp; Brand Visual Direction</title>
   <meta
     name="description"
-    content="Portfolio of Raman M. Mohammed — 3D product visualization, commercial campaign posters, before-and-after transformations, and brand motion."
+    content="Independent commercial 3D designer crafting campaign posters, photoreal product staging, luxury lookbooks, and brand motion."
   >
   <meta name="robots" content="noindex, nofollow">
-  <meta property="og:title" content="Raman M. Mohammed — 3D Product &amp; Commercial Design">
+  <meta property="og:title" content="Raman M. Mohammed — Commercial 3D &amp; Brand Visual Direction">
   <meta
     property="og:description"
-    content="3D staging, commercial campaign posters, and product motion—combining Blender precision with modern AI finishing workflows."
+    content="Commercial 3D product staging, luxury campaign posters, on-wrist lookbooks, and brand motion."
   >
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://deepstupidity.github.io/RMM-Portfolio/">
   <meta property="og:image" content="https://deepstupidity.github.io/RMM-Portfolio/assets/renders/flight_nb3_poster.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Raman M. Mohammed — 3D Product &amp; Commercial Design">
+  <meta name="twitter:title" content="Raman M. Mohammed — Commercial 3D &amp; Brand Visual Direction">
   <meta
     name="twitter:description"
-    content="3D staging, commercial campaign posters, and product motion—combining Blender precision with modern AI finishing workflows."
+    content="Commercial 3D product staging, luxury campaign posters, on-wrist lookbooks, and brand motion."
   >
   <meta name="twitter:image" content="https://deepstupidity.github.io/RMM-Portfolio/assets/renders/flight_nb3_poster.webp">
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAFAFA' font-family='sans-serif' font-size='28' font-weight='600'%3ER%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='%23F9F8F6' font-family='sans-serif' font-size='28' font-weight='600'%3ER%3C/text%3E%3C/svg%3E"
   >
   <link rel="preload" as="image" href="./assets/renders/flight_nb3_poster.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="./styles.css?v=7">
+  <link rel="stylesheet" href="./styles.css?v=8">
 </head>
 <body>
+  <!-- Scroll-Driven Reading Progress Bar (CSS Scroll Timeline) -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <!-- Minimal Sticky Navigation -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand">Raman M. Mohammed</a>
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">RMM</span>
+        <span>Raman M. Mohammed</span>
+      </a>
 
       <nav class="site-nav" aria-label="Primary">
+        <a href="#oris-campaign" class="nav-link">Featured</a>
         <a href="#work" class="nav-link">Work</a>
         <a href="#before-after" class="nav-link">Before &amp; After</a>
         <a href="#motion" class="nav-link">Motion</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#contact" class="nav-cta">Contact</a>
+        <a href="#practice" class="nav-link">Practice</a>
+        <a href="#contact" class="nav-cta">Inquire</a>
       </nav>
 
       <button
@@ -65,26 +72,39 @@
 
     <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile" hidden>
       <div class="container mobile-menu__inner">
-        <a href="#work" class="mobile-menu__link">Work</a>
+        <a href="#oris-campaign" class="mobile-menu__link">Featured Campaign</a>
+        <a href="#work" class="mobile-menu__link">Selected Work</a>
         <a href="#before-after" class="mobile-menu__link">Before &amp; After</a>
-        <a href="#motion" class="mobile-menu__link">Motion</a>
-        <a href="#about" class="mobile-menu__link">About</a>
-        <a href="#contact" class="mobile-menu__link">Contact</a>
+        <a href="#motion" class="mobile-menu__link">Product Motion</a>
+        <a href="#practice" class="mobile-menu__link">Practice</a>
+        <a href="#contact" class="mobile-menu__link">Inquire</a>
       </div>
     </nav>
   </header>
 
   <main id="top">
-    <!-- Hero -->
+    <!-- Editorial Split Hero -->
     <section class="hero container">
-      <div class="hero-copy fade-in">
-        <p class="eyebrow">3D Product &amp; Commercial Design · Erbil</p>
-        <h1 class="hero-title">
-          Visuals built to make products unforgettable.
-        </h1>
-        <p class="hero-subtitle">
-          3D staging, commercial campaign posters, and product motion—combining Blender precision with modern AI finishing workflows.
-        </p>
+      <div class="hero-masthead fade-in">
+        <div class="hero-main">
+          <p class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Commercial 3D &amp; Brand Visual Direction · Available Worldwide
+          </p>
+          <h1 class="hero-title">
+            Visual direction built to make products <em class="serif-accent">unforgettable.</em>
+          </h1>
+        </div>
+
+        <div class="hero-aside">
+          <p class="hero-subtitle">
+            Photoreal 3D product staging, luxury campaign posters, and short-form motion crafted for footwear, horology, fine jewelry, skincare, and fragrance brands.
+          </p>
+          <div class="hero-links">
+            <a href="#oris-campaign" class="text-link">Explore archive ↓</a>
+            <a href="#contact" class="text-link text-link--muted">Start a project ↗</a>
+          </div>
+        </div>
       </div>
 
       <!-- Lead Hero Showcase: FLIGHT NB3 -->
@@ -104,6 +124,7 @@
             fetchpriority="high"
             decoding="async"
           >
+          <span class="inspect-badge" aria-hidden="true">Inspect ↗</span>
         </button>
         <figcaption class="work-caption">
           <span class="work-caption__title">FLIGHT NB3 — Collection ’26</span>
@@ -116,11 +137,11 @@
     <section id="oris-campaign" class="section section--border container">
       <div class="section-head fade-in">
         <div>
-          <p class="eyebrow">Featured Campaign · Horology</p>
-          <h2 class="section-title">ORIS Artelier</h2>
+          <p class="eyebrow">01 · Featured Campaign · Horology</p>
+          <h2 class="section-title">ORIS <em class="serif-accent">Artelier</em></h2>
         </div>
         <p class="section-note">
-          Small Second, Pointer Day — Calibre 745 campaign key visual paired with on-wrist editorial photography.
+          Small Second, Pointer Day — Calibre 745 campaign key visual paired with a three-part on-wrist editorial lookbook.
         </p>
       </div>
 
@@ -140,6 +161,7 @@
               loading="lazy"
               decoding="async"
             >
+            <span class="inspect-badge" aria-hidden="true">Inspect ↗</span>
           </button>
           <figcaption class="work-caption">
             <span class="work-caption__title">ORIS Artelier — Calibre 745</span>
@@ -163,6 +185,7 @@
                 loading="lazy"
                 decoding="async"
               >
+              <span class="inspect-badge" aria-hidden="true">Inspect ↗</span>
             </button>
             <figcaption class="work-caption">
               <span class="work-caption__title">On-Wrist · Tailored White</span>
@@ -185,6 +208,7 @@
                 loading="lazy"
                 decoding="async"
               >
+              <span class="inspect-badge" aria-hidden="true">Inspect ↗</span>
             </button>
             <figcaption class="work-caption">
               <span class="work-caption__title">On-Wrist · Charcoal Studio</span>
@@ -207,6 +231,7 @@
                 loading="lazy"
                 decoding="async"
               >
+              <span class="inspect-badge" aria-hidden="true">Inspect ↗</span>
             </button>
             <figcaption class="work-caption">
               <span class="work-caption__title">On-Wrist · Casual Editorial</span>
@@ -218,11 +243,12 @@
     </section>
 
     <!-- Selected Work -->
-    <section id="work" class="section container">
+    <section id="work" class="section section--border section--deferred container">
       <div class="section-head fade-in">
         <div>
-          <h2 class="section-title">Selected Work</h2>
-          <p class="section-note">Curated product campaigns across jewelry, skincare, fragrance, and footwear. Click any visual to inspect full screen.</p>
+          <p class="eyebrow">02 · Archive</p>
+          <h2 class="section-title">Selected <em class="serif-accent">Work</em></h2>
+          <p class="section-note">Curated campaigns across fine jewelry, skincare, fragrance, and footwear. Select any piece to inspect full screen.</p>
         </div>
 
         <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
@@ -238,12 +264,15 @@
     </section>
 
     <!-- Interactive Before & After Process -->
-    <section id="before-after" class="section section--tinted">
+    <section id="before-after" class="section section--tinted section--deferred">
       <div class="container">
         <div class="section-head fade-in">
-          <h2 class="section-title">Before &amp; After</h2>
+          <div>
+            <p class="eyebrow">03 · Process</p>
+            <h2 class="section-title">Before &amp; <em class="serif-accent">After</em></h2>
+          </div>
           <p class="section-note">
-            Drag any slider—or click the Before / After labels—to compare the raw 3D render against the finished commercial visual.
+            Drag any handle—or click the Before / After pills—to inspect the transition from raw 3D blockout to finished commercial campaign.
           </p>
         </div>
 
@@ -293,7 +322,7 @@
             </div>
             <div class="compare-meta">
               <h3>PIGGU — Raw 3D Model to Editorial Campaign</h3>
-              <p>Exact 3D jar pose preserved from Blender, transformed into a marble, water-ripple, and serif skincare campaign.</p>
+              <p>Exact 3D jar pose preserved from Blender and elevated into a marble, water-ripple, and serif skincare campaign.</p>
             </div>
           </article>
 
@@ -342,11 +371,11 @@
             </div>
             <div class="compare-meta">
               <h3>FLIGHT NB3 — Poster Composition</h3>
-              <p>From isolated floating sneaker render to bold typographic print and digital campaign layout.</p>
+              <p>From isolated floating sneaker render to bold typographic print and digital launch key visual.</p>
             </div>
           </article>
 
-          <!-- Pair 4 (Split Feature): AURA Blender 3D Stage to 2K Finish -->
+          <!-- Pair 3 (Split Feature): AURA Blender 3D Stage to 2K Finish -->
           <article class="compare-feature fade-in">
             <div class="compare-frame compare-frame--4x5" data-compare style="--pos: 50%;">
               <img
@@ -391,32 +420,32 @@
             </div>
 
             <div class="compare-feature__body">
-              <p class="eyebrow">3D-First Workflow</p>
+              <p class="eyebrow">3D-First Production Pipeline</p>
               <h3 class="compare-feature__title">AURA — Blender 3D Stage to 2K Finish</h3>
               <p class="compare-feature__lead">
-                Every commercial visual starts with real geometry, proportions, and camera perspective in Blender so packaging and product geometry stay accurate from draft to final poster.
+                Every commission starts with real geometry, proportions, and camera perspective in Blender so packaging silhouette and product fidelity remain exact from blockout to final delivery.
               </p>
 
               <ol class="process-steps">
                 <li>
                   <span class="process-steps__num">01</span>
                   <div>
-                    <strong>3D Blocking &amp; Camera</strong>
-                    <span>Product proportions, architectural props, and lens angle locked in Blender.</span>
+                    <strong>3D Geometry &amp; Camera Staging</strong>
+                    <span>Product proportions, architectural props, and lens perspective locked in Blender.</span>
                   </div>
                 </li>
                 <li>
                   <span class="process-steps__num">02</span>
                   <div>
-                    <strong>Material &amp; Lighting Finish</strong>
-                    <span>Photoreal glass refraction, stone textures, caustics, and natural foliage shadows.</span>
+                    <strong>Lighting &amp; Material Lookdev</strong>
+                    <span>Physically grounded glass refraction, stone grain, metallic highlights, and shadow play.</span>
                   </div>
                 </li>
                 <li>
                   <span class="process-steps__num">03</span>
                   <div>
-                    <strong>Commercial Art Direction</strong>
-                    <span>Clean brand typography, color grading, and format-ready campaign composition.</span>
+                    <strong>Campaign Art Direction</strong>
+                    <span>Editorial typography, color grading, and format-ready print and digital masters.</span>
                   </div>
                 </li>
               </ol>
@@ -426,75 +455,92 @@
       </div>
     </section>
 
-    <!-- Product Motion Films -->
-    <section id="motion" class="section container">
-      <div class="section-head fade-in">
-        <h2 class="section-title">Product Motion</h2>
-        <p class="section-note">Short 1080p commercial motion pieces and 3D camera studies.</p>
-      </div>
-
-      <div class="motion-grid">
-        <figure class="motion-card fade-in">
-          <div class="motion-media">
-            <video
-              data-smart-video
-              src="./assets/renders/FLIGHT_NB3_Commercial_Film_1080p.mp4"
-              poster="./assets/renders/flight_nb3_poster_thumb.webp"
-              loop
-              muted
-              playsinline
-              preload="metadata"
-            ></video>
-            <button type="button" class="video-toggle" aria-label="Pause FLIGHT NB3 film">Pause</button>
+    <!-- Product Motion Films (Dedicated Cinema Dark Band) -->
+    <section id="motion" class="section section--cinema section--deferred">
+      <div class="container">
+        <div class="section-head fade-in">
+          <div>
+            <p class="eyebrow">04 · Motion</p>
+            <h2 class="section-title">Product <em class="serif-accent">Motion</em></h2>
           </div>
-          <figcaption class="work-caption">
-            <span class="work-caption__title">FLIGHT NB3 — Floating Studio Film</span>
-            <span class="work-caption__cat">1080p Commercial Motion</span>
-          </figcaption>
-        </figure>
+          <p class="section-note">1080p commercial brand films and kinetic lighting studies designed for launch reels and digital displays.</p>
+        </div>
 
-        <figure class="motion-card fade-in" data-delay="1">
-          <div class="motion-media">
-            <video
-              data-smart-video
-              src="./assets/renders/AURA_product_commercial_film_dd38e6cb_1080p.mp4"
-              poster="./assets/renders/aura_campaign.webp"
-              loop
-              muted
-              playsinline
-              preload="metadata"
-            ></video>
-            <button type="button" class="video-toggle" aria-label="Pause AURA Paris film">Pause</button>
-          </div>
-          <figcaption class="work-caption">
-            <span class="work-caption__title">AURA Paris — Light &amp; Shadow Film</span>
-            <span class="work-caption__cat">1080p Product Direction</span>
-          </figcaption>
-        </figure>
+        <div class="motion-grid">
+          <figure class="motion-card fade-in">
+            <div class="motion-media">
+              <video
+                data-smart-video
+                src="./assets/renders/FLIGHT_NB3_Commercial_Film_1080p.mp4"
+                poster="./assets/renders/flight_nb3_poster_thumb.webp"
+                loop
+                muted
+                playsinline
+                preload="metadata"
+              ></video>
+              <button type="button" class="video-toggle" aria-label="Pause FLIGHT NB3 film">Pause</button>
+            </div>
+            <figcaption class="work-caption">
+              <span class="work-caption__title">FLIGHT NB3 — Floating Studio Film</span>
+              <span class="work-caption__cat">1080p Commercial Motion</span>
+            </figcaption>
+          </figure>
+
+          <figure class="motion-card fade-in" data-delay="1">
+            <div class="motion-media">
+              <video
+                data-smart-video
+                src="./assets/renders/AURA_product_commercial_film_dd38e6cb_1080p.mp4"
+                poster="./assets/renders/aura_campaign.webp"
+                loop
+                muted
+                playsinline
+                preload="metadata"
+              ></video>
+              <button type="button" class="video-toggle" aria-label="Pause AURA Paris film">Pause</button>
+            </div>
+            <figcaption class="work-caption">
+              <span class="work-caption__title">AURA Paris — Light &amp; Shadow Film</span>
+              <span class="work-caption__cat">1080p Product Direction</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <!-- Simple, Clean About -->
-    <section id="about" class="section section--border container">
+    <!-- Executive Practice & Capabilities -->
+    <section id="practice" class="section section--deferred container">
       <div class="about-grid fade-in">
         <div class="about-bio">
-          <p class="eyebrow">About</p>
+          <p class="eyebrow">05 · Practice</p>
           <h2 class="about-heading">
-            Combining 3D craft with modern commercial art direction.
+            Precision 3D craft paired with modern commercial <em class="serif-accent">art direction.</em>
           </h2>
           <p class="about-text">
-            I’m Raman M. Mohammed, an 18-year-old designer and Artificial Intelligence student at Tishk International University in Erbil. I build and stage products in 3D so proportions and lighting stay grounded, then use AI finishing and graphic composition to deliver clean, campaign-ready visuals for brands.
+            Raman M. Mohammed is an independent commercial 3D designer specializing in launch visuals for product-led brands. By building real geometry and studio lighting in Blender before applying refined photoreal finishing and editorial layout, every campaign stays true to the physical product while elevating brand perception.
           </p>
         </div>
 
         <div class="about-services">
-          <p class="eyebrow">Focus</p>
-          <ul class="service-list">
-            <li>3D Product Modeling &amp; Studio Staging (Blender)</li>
-            <li>Commercial Posters &amp; Social Ad Design</li>
-            <li>Product Motion &amp; Short Brand Films</li>
-            <li>AI-Assisted Material &amp; Lighting Refinement</li>
-          </ul>
+          <p class="eyebrow">Capabilities</p>
+          <ol class="service-list">
+            <li>
+              <span class="service-num">01</span>
+              <span>3D Product Staging &amp; Studio Lookdev</span>
+            </li>
+            <li>
+              <span class="service-num">02</span>
+              <span>Commercial Posters &amp; Launch Key Visuals</span>
+            </li>
+            <li>
+              <span class="service-num">03</span>
+              <span>On-Wrist &amp; Editorial Lookbook Direction</span>
+            </li>
+            <li>
+              <span class="service-num">04</span>
+              <span>1080p Product Motion &amp; Short Brand Films</span>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
@@ -505,8 +551,8 @@
     <div class="container">
       <div class="footer-main fade-in">
         <div class="footer-left">
-          <p class="eyebrow">Contact</p>
-          <h2 class="footer-title">Let’s work together.</h2>
+          <p class="eyebrow">Direct Inquiries</p>
+          <h2 class="footer-title">Let’s <em class="serif-accent">collaborate.</em></h2>
           <a href="mailto:ramanmirkhan123@gmail.com" class="footer-email" id="email-text">
             ramanmirkhan123@gmail.com
           </a>
@@ -518,7 +564,7 @@
               Copy Email
             </button>
             <a
-              href="mailto:ramanmirkhan123@gmail.com?subject=Project%20Inquiry"
+              href="mailto:ramanmirkhan123@gmail.com?subject=Commercial%20Project%20Inquiry"
               class="btn"
             >
               Send Email ↗
@@ -545,43 +591,40 @@
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 Raman M. Mohammed · Erbil</span>
+        <span>© 2026 Raman M. Mohammed · Commercial 3D &amp; Brand Visual Direction</span>
         <a href="#top" class="back-top">Back to top ↑</a>
       </div>
     </div>
   </footer>
 
-  <!-- Clean Minimal Fullscreen Lightbox -->
-  <div
+  <!-- Native Modal <dialog> Lightbox (Top Layer, Light Dismiss, Zero Scrollbars on Fit) -->
+  <dialog
     id="lightbox"
     class="lightbox"
-    role="dialog"
-    aria-modal="true"
+    closedby="any"
     aria-labelledby="lightbox-title"
-    hidden
   >
-    <div class="lightbox__backdrop" data-close-lightbox></div>
     <div class="lightbox__content">
       <div class="lightbox__bar">
         <div class="lightbox__meta">
-          <span id="lightbox-counter" class="lightbox__counter">1 / 8</span>
-          <span id="lightbox-title" class="lightbox__title">Title</span>
+          <span id="lightbox-counter" class="lightbox__counter">1 / 12</span>
+          <h1 id="lightbox-title" class="lightbox__title">Title</h1>
           <span id="lightbox-cat" class="lightbox__cat">Category</span>
         </div>
         <div class="lightbox__nav">
           <button type="button" class="lightbox__btn" id="lb-zoom" aria-pressed="false">Zoom</button>
           <button type="button" class="lightbox__btn" id="lb-prev" aria-label="Previous image">←</button>
           <button type="button" class="lightbox__btn" id="lb-next" aria-label="Next image">→</button>
-          <button type="button" class="lightbox__btn" id="lb-close" aria-label="Close">Close</button>
+          <button type="button" class="lightbox__btn" id="lb-close" autofocus aria-label="Close">Close</button>
         </div>
       </div>
 
-      <div class="lightbox__stage" id="lightbox-stage" data-close-lightbox>
+      <div class="lightbox__stage" id="lightbox-stage">
         <img id="lightbox-img" src="" alt="">
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <script type="module" src="./app.js?v=8"></script>
+  <script type="module" src="./app.js?v=9"></script>
 </body>
 </html>
