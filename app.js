@@ -93,7 +93,7 @@ const CURATED_WORKS = [
   },
   {
     id: 'piggu-campaign',
-    file: 'piggu_campaign.webp',
+    file: 'piggu_campaign.webp?v=2',
     title: 'PIGGU — Skin Ritual Campaign',
     category: 'Skincare Editorial & Typography',
     group: 'skincare',
